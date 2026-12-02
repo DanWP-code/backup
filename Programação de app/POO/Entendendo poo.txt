@@ -1,0 +1,12 @@
+Class ControleRemoto:
+    # Caracteristicas (Atributos):
+    # - cor
+    # - altura
+    # - profundidade
+    # - largura
+
+    # métodos (Verbos):
+    # - passar de canal
+    # - mexer no volume
+    # - abrir a netflix
+    # - desligar a tv

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Roupas - SENAI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: aliceblue;
+            margin: 0;
+            padding: 40px 20px;
+            color: black;
+        }
+        .imagem{
+            width: 50%;
+            max-width:100px;
+            height: auto;
+            margin:20px auto;
+        }
+        .header {
+            max-width: 900px;
+            margin: 0 auto 30px auto;/*altura=0, direita=auto, baixo=20px, esquerda=auto, movimento sentido horario*/
+            text-align: center;
+        }
+        .header h1 {
+            color: #d30808db;
+            margin: 0 0 10px 0;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;/*Cria um espaçamento de 30 pixel*/
+            flex-wrap: wrap;/*Quebra de linha*/
+        }
+        .card {
+            background-color: white;
+            padding: 25px;/*Espaçamento interno de 25 pixels em todas as direções*/
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);/*Deslocamento horizontal=0, verttical=4px, desfoque=10px cor da sombra=rgba*/
+            flex: 1;/*Permite dois cartões na mesma tela*/
+            min-width: 320px;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #1503b8;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+        input[type="text"] {
+            width: 100px;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        input[type="text"]{
+            outline: none;
+            border-color: #017bf5
+        }
+        button {
+            background-color: #0d9a02;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 25px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #0a7b02fa;
+        }
+        table { /*Tabela*/
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td { /*th: Célula cabeçario/ td: células para armazenar com os dados*/
+            border: 1px solid #e0e0e0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #cd0404;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) { /*Linhas na tabela*/
+            background-color: #f9f9f9;
+        }
+        .empty-row {
+            text-align: #888;
+            font-style: italic;
+        }        
+    </style>
+</head>
+<body>
+    <div class="imagem">
+        <img scr="./loja_roupas/static/roupas_icon.jpg" alt="Roupas icon">
+    </div>
+
+    <div class="header">
+        
+        <h1>Sistema de Controle de Estoque</h1>
+    </div>
+<div class="container"> 
+    
+        <div class="card">
+            <h2>Cadastrar Roupa</h2>
+            <form action="/cadastrar" method="POST">
+                <label for="marca">Marca:</label>
+                <input type="text" id="marca" name="marca" placeholder="Ex: Nike, Adidas, Zara" required autocomplete="off">
+
+                <label for="tamanho">Tamanho:</label>
+                <input type="text" id="tamanho" name="tamanho" placeholder="Ex: P, M, G, GG" required autocomplete="off">
+
+                <button type="submit">Salvar no Banco de Dados</button>
+            </form>
+        </div>
+
+
+
+
+        <div class="card">
+            <h2>Roupas Registradas</h2>
+            <table>
+                <thead>
+                    <try>
+                        <th style="width: 20%;">ID</th>
+                        <th style="width: 50%;">Marca</th>
+                        <th style="width: 30%;">Tamanho</th>                
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for roupa in roupas %}
+                    <tr>
+                        <td>{{ roupa[0] }}</td><!--exibe id (coluna 0)-->
+                        <td>{{ roupa[1] }}</td>
+                        <td>{{ roupa[2] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="empty-row">Nenhum registro cadastrado no banco.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>

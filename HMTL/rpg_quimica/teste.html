@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chimera</title>
+
+    <style>
+        body {
+            margin: 0;
+
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.75)),
+                url("statics/background.jpg");
+
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+        }
+
+        .header h1 {
+            text-align: center;
+            color: #fafafa;
+            font-size: 50px;
+        }
+
+        .header h2 {
+            text-align: center;
+            color: #555;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: calc(100% - 40px);
+            margin: 0 auto;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 60%) minmax(0, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .linha {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .coluna {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            margin: 0;
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+        .card-historia {
+            width: 100%;
+        }
+
+        .card h1 {
+            text-align: center;
+        }
+
+        .personagens {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .mini-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: white;
+            padding: 12px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            min-height: 100px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .personagem-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .personagem-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .personagem-info h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            color: #222;
+        }
+
+        .vida-texto {
+            margin: 0 0 5px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .barra-vida {
+            width: 100%;
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .vida-atual {
+            height: 100%;
+            width: 100%;
+            background-color: #c62828;
+            border-radius: 10px;
+        }
+
+        .imagem {
+            margin: 0;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.75)),
+                url("statics/fundo.jpg");
+
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .imagem_1,
+        .imagem_2 {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .p {
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .personagens {
+                width: 100%;
+            }
+
+            .linha {
+                flex-direction: column;
+            }
+
+            .coluna {
+                width: 100%;
+            }
+
+            .imagem_1,
+            .imagem_2 {
+                max-width: 100%;
+            }
+        }
+
+            .card-mapa {
+                max-width: 900px;
+                margin: 40px auto;
+                text-align: center;
+        }
+
+            .imagem-mapa {
+                display: block;
+                width: 100%;
+                height: auto;
+                margin: 0 auto;
+                border-radius: 5px;
+        }
+            .secao-mapa {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+        }
+
+            .secao-mapa .card-mapa {
+                width: 100%;
+                margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Chimera</h1>
+    </div>
+
+    <div class="container">
+        <div class="layout">
+
+            <!-- CARD DA HISTÓRIA -->
+            <div class="card card-historia">
+                <h1>História</h1>
+
+                <div class="p">
+                    <p>
+                        Chimera significa na mitologia grega um ser fantasioso
+                        com características de diversas feras juntas.
+                        Mas, em um sentido figurado, é quase como um "monstro"
+                        ou algo fantasioso que não se pode descrever.
+
+                        Chimera foi o nome dado ao reino onde nossa história
+                        principal se passa. Esse nome foi dado em homenagem
+                        a lendas que foram contadas de geração em geração com
+                        o desenvolvimento da cidade.
+
+                        O reino possui uma grande muralha que circula a cidade
+                        por inteiro, também tem dois lados que são divididos
+                        por um grande rio que passa o reino inteiro.
+
+                        Sendo um desses lados do reino um com pessoas com um
+                        status social de médio a alto, e o outro possui a
+                        escória da sociedade, as pessoas mais pobres do reino
+                        todo. Nesse local as leis chegam com muita dificuldade,
+                        portanto, as chances de você acabar morrendo nesse
+                        local são bem altas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- MINI CARDS DOS PERSONAGENS -->
+            <div class="personagens">
+
+                <div class="mini-card">
+                    <img src="statics/barber.jpeg"
+                         alt="Personagem 1"
+                         class="personagem-img">
+
+                    <div class="personagem-info">
+                        <h3>Yutaka</h3>
+                        <p class="vida-texto">Vida: 25/25</p>
+                        <div class="barra-vida">
+                            <div class="vida-atual"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <img src="statics/souza.jpeg"
+                         alt="Personagem 2"
+                         class="personagem-img">
+
+                    <div class="personagem-info">
+                        <h3>Zayden</h3>
+                        <p class="vida-texto">Vida: 20/20</p>
+                        <div class="barra-vida">
+                            <div class="vida-atual" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <img src="statics/fefe.jpeg"
+                         alt="Personagem 3"
+                         class="personagem-img">
+
+                    <div class="personagem-info">
+                        <h3>Darius</h3>
+                        <p class="vida-texto">Vida: 35/35</p>
+                        <div class="barra-vida">
+                            <div class="vida-atual" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <img src="statics/erick.jpeg"
+                         alt="Personagem 4"
+                         class="personagem-img">
+
+                    <div class="personagem-info">
+                        <h3>Rick</h3>
+                        <p class="vida-texto">Vida: 25/25</p>
+                        <div class="barra-vida">
+                            <div class="vida-atual" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- CARD DO MAPA -->
+            <div class="secao-mapa">
+                <div class="card card-mapa">
+                    <h1>Mapa do Reino</h1>
+                <img src="statics/chimera.jpg" alt="Mapa do reino de Chimera" class="imagem-mapa">
+                </div>
+            </div>
+        
+
+        </div>
+    </div>
+
+</body>
+</html>

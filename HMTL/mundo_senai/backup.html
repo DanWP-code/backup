@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo senai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --noite: #14122b;
+            --painel: #221d44;
+            --carmim: #d7263d;
+            --ouro: #f2c14e;
+            --aco: #dfe6f3;
+            --borda: 4px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--noite);
+            color: var(--aco);
+            font-family: "Rubik", Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        /* ---------- Cabeçalho ---------- */
+        .header {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 110px 20px 90px;
+            background: linear-gradient(180deg, #2a1f55 0%, #5b2a64 55%, #c4435a 100%);
+            border-bottom: 8px solid var(--carmim);
+        }
+
+        /* Sol listrado atrás do título */
+        .header::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -120px;
+            width: 380px;
+            height: 380px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: var(--ouro);
+            -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 34px);
+            mask-image: repeating-linear-gradient(180deg, #000 0 26px, transparent 26px 34px);
+            opacity: .9;
+        }
+
+        .header > * { position: relative; }
+
+        .header h1 {
+            margin: 0;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(28px, 7vw, 64px);
+            line-height: 1.3;
+            color: #fff;
+            text-shadow: 6px 6px 0 var(--carmim), 12px 12px 0 var(--noite);
+        }
+
+        .header p {
+            margin: 36px 0 0;
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: #fff;
+            text-shadow: 2px 2px 0 rgba(20, 18, 43, .8);
+        }
+
+        /* ---------- Layout ---------- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 70px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+
+        .linha {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        /* ---------- Cards ---------- */
+        .card {
+            background: var(--painel);
+            border: var(--borda) solid var(--aco);
+            box-shadow: 10px 10px 0 var(--carmim);
+            padding: 32px 30px;
+        }
+
+        .card h2 {
+            margin: 0 0 20px;
+            font-family: "Press Start 2P", monospace;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--ouro);
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 17px;
+            max-width: 62ch;
+        }
+
+        /* ---------- Imagens ---------- */
+        .moldura {
+            margin: 0;
+            border: var(--borda) solid var(--ouro);
+            box-shadow: -10px 10px 0 var(--painel), -10px 10px 0 4px var(--aco);
+            background: var(--painel);
+        }
+
+        .moldura img {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        /* Imagem à direita: sombra espelhada */
+        .linha .moldura:last-child {
+            box-shadow: 10px 10px 0 var(--painel), 10px 10px 0 4px var(--aco);
+        }
+
+        /* ---------- Rodapé ---------- */
+        .rodape {
+            text-align: center;
+            padding: 28px 20px 40px;
+            font-size: 14px;
+            color: #9a97c0;
+            border-top: 4px solid var(--painel);
+        }
+
+        /* ---------- Responsivo ---------- */
+        @media (max-width: 720px) {
+            .header { padding: 80px 16px 70px; }
+            .header::before { width: 260px; height: 260px; bottom: -90px; }
+
+            .container { gap: 48px; padding-top: 50px; }
+
+            .linha {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            /* Em telas pequenas, o texto sempre vem antes da imagem */
+            .linha.inverte .moldura { order: 2; }
+
+            .card { box-shadow: 6px 6px 0 var(--carmim); padding: 24px 20px; }
+            .card h2 { font-size: 15px; }
+            .moldura,
+            .linha .moldura:last-child { box-shadow: 6px 6px 0 var(--painel), 6px 6px 0 4px var(--aco); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Katana Duel</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- Primeira linha: card e imagem -->
+        <section class="linha">
+            <div class="card">
+                <h2>Resumo</h2>
+                <p>
+                    Katana Duel é um jogo de luta em estilo pixel art que coloca dois samurais frente a frente
+                    em uma arena. Com visual retrô e cenários marcantes, cada combate ganha clima de duelo clássico.
+                </p>
+            </div>
+
+            <figure class="moldura">
+                <img src="statics/imagem1.jpg" alt="Cena do jogo Katana Duel">
+            </figure>
+        </section>
+
+        <!-- Segunda linha: imagem e card -->
+        <section class="linha inverte">
+            <figure class="moldura">
+                <img src="statics/imagem3.jpg" alt="Samurais lutando na arena">
+            </figure>
+
+            <div class="card">
+                <h2>Jogabilidade</h2>
+                <p>
+                    Escolha seu personagem e enfrente o oponente usando ataques e movimentos estratégicos. É preciso
+                    observar os golpes adversários e encontrar o momento certo para atacar. Cada personagem possui
+                    habilidades únicas, tornando cada duelo uma experiência diferente.
+                </p>
+            </div>
+        </section>
+
+        <!-- Terceira linha: card e imagem -->
+        <section class="linha">
+            <div class="card">
+                <h2>Desenvolvimento</h2>
+                <p>
+                    Nosso jogo foi desenvolvido em HTML, Python e JavaScript. Foi feito em partes com o auxílio de
+                    IAs, mas nós estudamos a lógica e como desenvolver o jogo.
+                </p>
+            </div>
+
+            <figure class="moldura">
+                <img src="statics/imagem2.jpg" alt="Outra cena do jogo Katana Duel">
+            </figure>
+        </section>
+
+    </main>
+
+    <footer class="rodape">Katana Duel</footer>
+
+</body>
+
+</html>

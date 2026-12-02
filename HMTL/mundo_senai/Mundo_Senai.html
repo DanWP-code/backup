@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo senai</title>
+
+    <style>
+        /* Estilos para o corpo da página (background) */
+        body {
+            background-color: rgb(114, 174, 226);
+            margin: 0;
+            padding: 40px 20px;
+            color: black;
+        }
+
+        /* Estilos para o cabeçalho */
+        .header {
+            text-align: center;
+            color: #333;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Estilos para o título do cabeçalho */
+
+        .header h2 {
+            text-align: center;
+            color: #555;
+        }
+
+        /* Estilos para o container principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+
+        .linha {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .coluna {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Estilos para os cards */
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* Estilos para os títulos dentro dos cards */
+        .card h1 {
+            text-align: center;
+            font-size: 30px;
+        }
+
+        /* Estilos para as imagens */
+        .imagem_1 {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .imagem_2 {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 600px) {
+            .linha {
+                flex-direction: column;
+            }
+
+            .coluna {
+                width: 100%;
+            }
+
+            .imagem_1,
+            .imagem_2 {
+                max-width: 100%;
+            }
+        }
+
+        .p {
+            text-align: justify;
+            font-family: Arial, sans-serif;
+            font-size: 23px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Katana Duel</h1>
+    </div>
+
+    <div class="container">
+
+        <!-- Primeira linha: Card e imagem -->
+        <div class="linha">
+
+            <div class="coluna">
+                <div class="card">
+                    <h1>Resumo</h1>
+
+                    <p class="p">
+                        Katana Duel é um jogo de luta em estilo pixel art que coloca dois samurais frente a frente
+                        em uma arena. Com visual retrô e cenários marcantes, cada combate ganha clima de duelo clássico.
+                    </p>
+                </div>
+            </div>
+
+            <div class="coluna">
+                <img class="imagem_1" src="statics/imagem1.jpg" alt="image1">
+            </div>
+
+        </div>
+
+        <!-- Segunda linha: Imagem e card -->
+        <div class="linha">
+
+            <div class="coluna">
+                <img class="imagem_2" src="statics/imagem3.jpg" alt="image3">
+            </div>
+
+            <div class="coluna">
+                <div class="card">
+                    <h1>Jogabilidade</h1>
+
+                    <p class="p">
+                        Escolha seu personagem e enfrente o oponente usando ataques e movimentos estratégicos. É preciso
+                        observar os golpes adversários e encontrar o momento certo para atacar. Cada personagem possui
+                        habilidades únicas, tornando cada duelo uma experiência diferente.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Terceira linha: Card e imagem -->
+        <div class="linha">
+
+            <div class="coluna">
+                <div class="card">
+                    <h1>Desenvolvimento</h1>
+
+                    <p class="p">
+                        Nosso jogo foi desenvolvido em HTML, python e Javascript. Foi feito em partes com o auxílio de
+                        IAs, mas nós estudamos a lógica e como desenvolver o jogo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="coluna">
+                <img class="imagem_1" src="statics/imagem2.jpg" alt="imagem2">
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

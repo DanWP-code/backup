@@ -1,0 +1,5 @@
+print(type(16))
+print(type(1.75))
+print(type("Ana"))
+print(type("16"))
+print(type(True))

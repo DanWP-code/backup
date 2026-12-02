@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de eventos - SENAI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #100f0f;
+            margin: 0;
+            padding: 40px 40px;
+            color: #802d2d;
+        }
+        body {
+            background-image: linear-gradient(rgb(0, 0, 0, 0.85), rgba(66, 65, 65, 0.85)),
+            url("https://api.deepai.org/job-view-file/9ccca16f-3d1c-42c9-875f-b64bc7cf209c/outputs/output.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .imagem-decorativa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: auto;
+            opacity: 0.85;
+            border-radius: 50%;
+            box-shadow: 0 2px 8 px rgba(0,0,0,0.2);
+            z-index: 10000;
+            transition: transform 0.3s ease;
+        }
+        .header {
+            max-width: 900px;
+            margin: 0 auto 30px auto;/*altura,direita,baixo, esquerda*/
+            text-align: center;
+        }
+        .header h1 {
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+        .header p {
+            color: #443b3b;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background-color: rgba(150,150,1110,0.1);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            flex: 2;
+            min-width: 390;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #e5dfdf;
+            border-bottom: 2px solid 7d0d0d;
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #6b3737;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: 7d0d0d;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #6b3737;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        input[type="date"]:focus {
+            outline: none;
+            border-color: 7d0d0d;
+        }
+        input[type="int"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #6b3737;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        input[type="int"]:focus {
+            outline: none;
+            border-color: 7d0d0d;
+        }
+
+        button {
+            background-color: 7d0d0d;
+            color: rgb(0, 0, 0);
+            border: none;
+            padding: 12px;
+            margin-top: 25px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-excluir
+        button:hover {
+            background-color: #c6c3c3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #bab9b9;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        td {
+            color: #f7f7f7;
+        }
+        th {
+            background-color: 7d0d0d;
+            color: #f9f5f5;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color:  rgba(150,150,1110,0.1);
+        }
+        .empty-row {
+            text-align: center;
+            color: #f8f8f8;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Sistema de cadastro de eventos</h1>
+    </div>
+
+    <div class="container">
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <div class="card">
+            <h2>Cadastro de Eventos </h2>
+            <form action="/cadastrar" method="POST">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: BGS, Rock'n Rio" required autocomplete="off">
+
+                <label for="local">Local:</label>
+                <input type="text" id="local" name="local" placeholder="Ex: Cidade do evento" required autocomplete="off">
+
+                <label for="data">Data:</label>
+                <input type="date" id="data" name="data" required autocomplete="off">
+
+                <label for="capacidade">Capacidade de pessoas:</label>
+                <input type="int" id="capacidade" name="capacidade" placeholder="Ex: 1.000.000" required autocomplete="off">
+
+                <button type="submit">Salvar no Banco de Dados</button>
+            </form>
+        </div>
+
+        <!-- TABELA DE CONSULTA -->
+        <div class="card">
+            <h2>Eventos registrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 10%;">Nome</th>
+                        <th style="width: 10%;">Local</th>
+                        <th style="width: 10%;">Data</th>
+                        <th style="width: 10%;">Capacidade</th>
+                        <th style="width: 10%;">Excluir</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in eventos %}<!--Laço do jinja2 repetição de cada registro-->
+                    <tr>
+                        <td>{{ evento[0] }}</td><!--exibe id (coluna 0)-->
+                        <td>{{ evento[1] }}</td><!--exibe Nome (coluna 1)-->
+                        <td>{{ evento[2] }}</td><!--exibe o Local-->
+                        <td>{{ evento[3] }}</td><!--exibe o Data-->
+                        <td>{{ evento[4] }}</td><!--exibe o capacidade-->
+                        <td>
+                            <a href="/deletar/{{ evento[0] }}" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir esta roupa');">
+                            
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-row">Nenhum registro cadastrado no banco.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

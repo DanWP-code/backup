@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chimera</title>
+
+    <style>
+        body {
+            margin: 0;
+
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.75)),
+                url("statics/background.jpg");
+
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .header h1 {
+            text-align: center;
+            color: #fafafa;
+            font-family: Arial, sans-serif;
+            font-size: 50px;
+        }
+
+        .header h2 {
+            text-align: center;
+            color: #555;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .linha {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .coluna {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .card h1 {
+            text-align: center;
+        }
+
+        .imagem {
+            margin: 0;
+
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.75)),
+                url("statics/fundo.jpg");
+
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .imagem_1 {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .imagem_2 {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 600px) {
+            .linha {
+                flex-direction: column;
+            }
+
+            .coluna {
+                width: 100%;
+            }
+
+            .imagem_1,
+            .imagem_2 {
+                max-width: 100%;
+            }
+        }
+
+        .p {
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    </div>
+    <div class="header">
+        <h1>Chimera</h1>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>História</h1>
+            <div class="p">
+                <p>Chimera significa na mitologa grega um ser fantasioso com caracteristicas de
+                    diversas feras juntas.
+                    Mas em um sentido figurado é quase como um "monstro" ou algo fantasioso que
+                    não se pode descrever.
+                    Chimera foi o nome dado ao reino onde nossa hisória principal se passa. Esse nome foi dado em
+                    homenagem a lendas que foram contadas de geração em geração com o desenvolvimento da cidade. O reino
+                    possui uma grande muralha que circula a cidade por inteiro, também tem dois lados que são divididos
+                    por um grande rio que passa o reino inteiro. Sendo um desses lados do reino um com pessoas com um
+                    estatus social de médio a alto, e o outro possui a escória da sociedade, as pessoas mais pobres do
+                    reino todo. Nesse local as leis chegam com muita dificuldade, portanto, as chances de você acabar
+                    morrendo nesse local são bem altas
+
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+        <!-- MINI CARDS DOS PERSONAGENS -->
+        <div class="personagens">
+
+            <div class="mini-card">
+                <img src="statics/personagem1.jpg"
+                     alt="Personagem 1"
+                     class="personagem-img">
+
+                <div class="personagem-info">
+                    <h3>Personagem 1</h3>
+                    <p class="vida-texto">Vida: 100/100</p>
+                    <div class="barra-vida">
+                        <div class="vida-atual"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <img src="statics/personagem2.jpg"
+                     alt="Personagem 2"
+                     class="personagem-img">
+
+                <div class="personagem-info">
+                    <h3>Personagem 2</h3>
+                    <p class="vida-texto">Vida: 80/100</p>
+                    <div class="barra-vida">
+                        <div class="vida-atual" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <img src="statics/personagem3.jpg"
+                     alt="Personagem 3"
+                     class="personagem-img">
+
+                <div class="personagem-info">
+                    <h3>Personagem 3</h3>
+                    <p class="vida-texto">Vida: 60/100</p>
+                    <div class="barra-vida">
+                        <div class="vida-atual" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <img src="statics/personagem4.jpg"
+                     alt="Personagem 4"
+                     class="personagem-img">
+
+                <div class="personagem-info">
+                    <h3>Personagem 4</h3>
+                    <p class="vida-texto">Vida: 40/100</p>
+                    <div class="barra-vida">
+                        <div class="vida-atual" style="width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
